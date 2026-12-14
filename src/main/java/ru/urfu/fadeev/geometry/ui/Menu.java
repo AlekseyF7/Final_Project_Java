@@ -147,7 +147,7 @@ public class Menu {
         System.out.println("Размеры фигур должны быть положительными конечными числами.");
         System.out.println("История хранит до " + history.getCapacity() + " расчетов.");
         System.out.println("История загружается из JSON при запуске и сохраняется после расчета.");
-        System.out.println("ShapeType (enum) задает вид фигуры и хранит ее название.");
+        System.out.println("Меню выбора фигур строится по номерам и названиям из ShapeType (enum).");
         System.out.println("Calculation (record) хранит тип, описание и площадь расчета.");
         System.out.println("Сортировка выполняется по площади через Comparable<Calculation>.");
         System.out.println("Исходный порядок истории сохраняется.");

@@ -12,7 +12,8 @@ public class ExceptionDemonstration {
         showInvalidNumber();
         showInvalidCapacity();
         showInvalidIndex();
-        showInvalidShape();
+        showInvalidShape("отрицательный радиус", () -> new Circle(-5));
+        showInvalidShape("нулевая ширина", () -> new Rectangle(0, 10));
         showFullHistory();
         System.out.println("Ошибки обработаны. Программа продолжает работу.");
     }
@@ -45,10 +46,10 @@ public class ExceptionDemonstration {
         }
     }
 
-    private void showInvalidShape() {
-        System.out.println("InvalidShapeParameterException (RuntimeException): отрицательный радиус.");
+    private void showInvalidShape(String reason, Runnable createShape) {
+        System.out.println("InvalidShapeParameterException (RuntimeException): " + reason + ".");
         try {
-            new Circle(-5);
+            createShape.run();
         } catch (InvalidShapeParameterException e) {
             System.out.println("Ошибка: " + e.getMessage());
         }

@@ -48,7 +48,12 @@ class ApplicationTest {
 
     @Test
     void restoresCalculationsAcrossSeparateProgramLaunches() throws Exception {
-        launch("1\n1\n2\n1\n2\n3\n4\n0\n");
+        String output = launch("1\n9\n" + ShapeType.CIRCLE.getMenuNumber() + "\n2\n1\n"
+                + ShapeType.RECTANGLE.getMenuNumber() + "\n3\n4\n0\n");
+        for (ShapeType type : ShapeType.values()) {
+            assertTrue(output.lines().anyMatch(line -> line.equals(type.getMenuNumber() + ". " + type.getName())));
+        }
+        assertTrue(output.contains("Ошибка: неизвестная фигура."));
         Path file = directory.resolve("data/history.json");
         Calculation[] original = new JsonHistoryStorage(file).load();
         assertEquals(2, original.length);
@@ -83,7 +88,8 @@ class ApplicationTest {
         assertTrue(output.contains("Хеш-коды равны: true"));
         assertTrue(output.contains("Равные записи: true"));
         assertTrue(output.contains("HistoryFullException (Exception)"));
-        assertTrue(output.contains("InvalidShapeParameterException (RuntimeException)"));
+        assertTrue(output.contains("Ошибка: Некорректный радиус"));
+        assertTrue(output.contains("Ошибка: Некорректные размеры прямоугольника"));
         assertTrue(output.contains("История расчетов пуста."));
         assertFalse(Files.exists(directory.resolve("data/history.json")));
     }

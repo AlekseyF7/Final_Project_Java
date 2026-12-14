@@ -20,14 +20,10 @@ public class ShapeInput {
             if (choice == null || choice.equals("0")) {
                 return null;
             }
-            ShapeType type;
-            switch (choice) {
-                case "1" -> type = ShapeType.CIRCLE;
-                case "2" -> type = ShapeType.RECTANGLE;
-                default -> {
-                    System.out.println("Ошибка: неизвестная фигура.");
-                    continue;
-                }
+            ShapeType type = ShapeType.fromMenuChoice(choice);
+            if (type == null) {
+                System.out.println("Ошибка: неизвестная фигура.");
+                continue;
             }
             return readParameters(type);
         }
@@ -62,8 +58,9 @@ public class ShapeInput {
 
     private void printShapeMenu() {
         System.out.println("\n=== ВЫБОР ФИГУРЫ ===");
-        System.out.println("1. Круг");
-        System.out.println("2. Прямоугольник");
+        for (ShapeType type : ShapeType.values()) {
+            System.out.println(type.getMenuNumber() + ". " + type.getName());
+        }
         System.out.println("0. Возврат в главное меню");
     }
 }
